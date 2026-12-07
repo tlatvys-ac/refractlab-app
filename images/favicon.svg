@@ -1,33 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-  <defs>
-    <!-- the bars behind the glass -->
-    <g id="bars">
-      <rect x="4" y="27" width="112" height="9" rx="4.5" fill="#FF5C8A"/>
-      <rect x="4" y="41" width="112" height="9" rx="4.5" fill="#FFB23D"/>
-      <rect x="4" y="55" width="112" height="9" rx="4.5" fill="#FFE066"/>
-      <rect x="4" y="69" width="112" height="9" rx="4.5" fill="#3DDBB0"/>
-      <rect x="4" y="83" width="112" height="9" rx="4.5" fill="#4DA6FF"/>
-    </g>
-    <clipPath id="glass"><rect x="31" y="14" width="58" height="92" rx="22"/></clipPath>
-    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFF" stop-opacity="0.95"/>
-      <stop offset="0.45" stop-color="#FFF" stop-opacity="0.25"/>
-      <stop offset="1" stop-color="#FFF" stop-opacity="0.7"/>
-    </linearGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFF" stop-opacity="0.28"/>
-      <stop offset="0.5" stop-color="#FFF" stop-opacity="0.06"/>
-      <stop offset="1" stop-color="#FFF" stop-opacity="0.16"/>
-    </linearGradient>
-  </defs>
-  <use href="#bars" opacity="0.9"/>
-  <!-- through the glass: magnified and shifted, as a lens would -->
-  <g clip-path="url(#glass)">
-    <rect x="31" y="14" width="58" height="92" fill="#1E2024"/>
-    <use href="#bars" transform="translate(60 60) scale(1.14 1.22) translate(-60 -64.5)"/>
-    <rect x="31" y="14" width="58" height="92" fill="url(#sheen)"/>
-  </g>
-  <rect x="31.75" y="14.75" width="56.5" height="90.5" rx="21.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
-  <!-- the corner that catches the light -->
-  <path d="M36 44 A 20 20 0 0 1 52 19.5" fill="none" stroke="#FFF" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="RefractLab">
+<title>RefractLab</title>
+<defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".46" stop-color="#fff" stop-opacity=".12"/><stop offset=".54" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#C8DCFF" stop-opacity=".28"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset=".68" stop-color="#7896C8" stop-opacity="0"/><stop offset="1" stop-color="#7896C8" stop-opacity=".34"/></linearGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4EAF4"/></linearGradient>
+<filter id="fb" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation=".35"/></filter></defs>
+<g><rect x="0" y="0" width="200" height="200" rx="46" fill="url(#bd)"/><rect x="0" y="0" width="200" height="200" rx="46" fill="url(#sh)"/><rect x="1.1111111111111112" y="1.1111111111111112" width="197.77777777777777" height="197.77777777777777" rx="44.888888888888886" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.2222222222222223"/><g filter="url(#fb)"><path d="M73.01 138.75V83.20H86.90V89.47H88.91Q90.14 86.11 93.00 84.54Q95.86 82.98 99.66 82.98H106.38V95.52H99.44Q94.06 95.52 90.59 98.38Q87.12 101.23 87.12 107.17V138.75ZM115.12 138.75V60.35H129.23V138.75Z" transform="translate(-2.91 0)" fill="#FF2882" fill-opacity=".85"/><path d="M73.01 138.75V83.20H86.90V89.47H88.91Q90.14 86.11 93.00 84.54Q95.86 82.98 99.66 82.98H106.38V95.52H99.44Q94.06 95.52 90.59 98.38Q87.12 101.23 87.12 107.17V138.75ZM115.12 138.75V60.35H129.23V138.75Z" transform="translate(2.91 0)" fill="#1EBEFF" fill-opacity=".85"/><path d="M73.01 138.75V83.20H86.90V89.47H88.91Q90.14 86.11 93.00 84.54Q95.86 82.98 99.66 82.98H106.38V95.52H99.44Q94.06 95.52 90.59 98.38Q87.12 101.23 87.12 107.17V138.75ZM115.12 138.75V60.35H129.23V138.75Z" transform="translate(0 1.16)" fill="#FFC828" fill-opacity=".35"/></g><path d="M73.01 138.75V83.20H86.90V89.47H88.91Q90.14 86.11 93.00 84.54Q95.86 82.98 99.66 82.98H106.38V95.52H99.44Q94.06 95.52 90.59 98.38Q87.12 101.23 87.12 107.17V138.75ZM115.12 138.75V60.35H129.23V138.75Z" fill="#0A0B0D"/><rect x="0" y="0" width="200" height="200" rx="46" fill="url(#gl)"/><rect x="32.0" y="12.5" width="136.0" height="9.090909090909092" rx="4.545454545454546" fill="#fff" fill-opacity=".9"/></g><rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#5A7399" stroke-opacity=".45" stroke-width="2"/>
 </svg>

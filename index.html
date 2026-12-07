@@ -4,10 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RefractLab — glass for After Effects</title>
+<link rel="icon" href="images/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="images/site.webmanifest">
 <meta name="description" content="RefractLab is a free After Effects effect that turns shape layers into glass: Liquid Glass, frosted glass, and textured glass that refracts every layer below it.">
 <meta name="theme-color" content="#1E2024">
 <meta property="og:type" content="website">
@@ -30,7 +33,7 @@
         --accent: #4DA6FF;
         --accent-hover: #74BAFF;
         --on-accent: #0B1A2B;
-        /* the logo's bars */
+        /* the rainbow (gradient, step badges) */
         --pink: #FF5C8A;
         --orange: #FFB23D;
         --yellow: #FFE066;
@@ -70,17 +73,11 @@
         align-items: center;
         text-align: center;
     }
-    .mark { width: 112px; height: 112px; }
-    h1 {
-        margin: 18px -0.3em 0 0;   /* cancel the trailing letter-spacing so it centers */
-        font-size: 28px;
-        font-weight: 700;
-        letter-spacing: 0.3em;
-        line-height: 1.2;
-        color: var(--text-strong);
-    }
+    h1 { margin: 0; line-height: 0; }
+    /* the wordmark's box includes the glow under the pill, so the tagline needs no extra gap */
+    .wordmark { width: min(360px, 82vw); height: auto; }
     .tagline {
-        margin: 12px 0 0;
+        margin: 0;
         color: #B4B9C1;
         font-size: 18px;
         max-width: 460px;
@@ -534,8 +531,7 @@
 <body>
 <div class="wrap">
     <header class="hero">
-        <img class="mark" src="images/logo.svg" alt="" width="112" height="112">
-        <h1>REFRACTLAB</h1>
+        <h1><img class="wordmark" src="images/wordmark.svg" alt="RefractLab" width="360" height="147"></h1>
         <p class="tagline">Turn your shape layers into glass inside After Effects</p>
         <div class="buttons" id="buttons">
             <a class="btn" id="dl-mac" href="https://github.com/tlatvys-ac/refractlab-app/releases/latest/download/RefractLab-0.1.9-mac.pkg">
