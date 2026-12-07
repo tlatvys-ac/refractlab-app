@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RefractLab — glass for After Effects</title>
-<link rel="icon" href="images/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
-<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="manifest" href="images/site.webmanifest">
+<link rel="icon" href="images/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=2">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+<link rel="manifest" href="images/site.webmanifest?v=2">
 <meta name="description" content="RefractLab is a free After Effects effect that turns shape layers into glass: Liquid Glass, frosted glass, and textured glass that refracts every layer below it.">
 <meta name="theme-color" content="#1E2024">
 <meta property="og:type" content="website">
@@ -30,16 +30,16 @@
         --text: #DDD;
         --text-strong: #FFF;
         --muted: #9BA1AA;
-        --accent: #4DA6FF;
-        --accent-hover: #74BAFF;
-        --on-accent: #0B1A2B;
-        /* the rainbow (gradient, step badges) */
-        --pink: #FF5C8A;
-        --orange: #FFB23D;
-        --yellow: #FFE066;
-        --green: #3DDBB0;
-        --blue: #4DA6FF;
-        --rainbow: linear-gradient(90deg, var(--pink), var(--orange), var(--yellow), var(--green), var(--blue));
+        /* the logo: a frosted white pill, dark type with a pink/cyan fringe, a soft blue glow */
+        --accent: #1EBEFF;          /* the fringe's cyan: links, outlines */
+        --accent-hover: #6AD3FF;
+        --fringe-pink: #FF2882;
+        --ink: #0A0B0D;             /* type on the pill */
+        --pill: linear-gradient(180deg, #FFFFFF, #E4EAF4);
+        --pill-hover: linear-gradient(180deg, #FFFFFF, #EEF2F9);
+        --pill-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.75), inset 0 -3px 4px rgba(120, 150, 200, 0.35);
+        --glow: rgba(150, 190, 255, 0.28);
+        --fringe: -0.6px 0 0.4px rgba(255, 40, 130, 0.85), 0.6px 0 0.4px rgba(30, 190, 255, 0.85);
     }
     * { box-sizing: border-box; }
     html { overflow-x: clip; }
@@ -93,42 +93,42 @@
         display: inline-block;
         min-width: 296px;
         text-align: center;
-        background: var(--accent);
-        border-radius: 8px;
-        color: var(--on-accent);
+        background: var(--pill);
+        border-radius: 999px;
+        color: var(--ink);
         font-size: 16px;
         font-weight: 700;
         line-height: 1.4;
         padding: 12px 32px;
         text-decoration: none;
-        box-shadow: 0 6px 24px rgba(77, 166, 255, 0.25);
-        transition: background-color 120ms, box-shadow 120ms, transform 120ms;
+        box-shadow: var(--pill-edge), 0 6px 24px var(--glow);
+        transition: box-shadow 120ms, transform 120ms;
         white-space: nowrap;
     }
     .btn:hover {
-        background: var(--accent-hover);
-        color: var(--on-accent);
-        box-shadow: 0 8px 32px rgba(77, 166, 255, 0.4);
+        background: var(--pill-hover);
+        color: var(--ink);
+        box-shadow: var(--pill-edge), 0 8px 32px rgba(150, 190, 255, 0.45);
         transform: translateY(-1px);
     }
-    .btn:active { transform: none; box-shadow: 0 4px 16px rgba(77, 166, 255, 0.25); }
+    .btn:active { transform: none; box-shadow: var(--pill-edge), 0 4px 16px var(--glow); }
     /* the other platform's button: outlined, so the visitor's own stands out */
     .btn.btn-secondary {
         background: transparent;
         color: var(--text-strong);
-        box-shadow: inset 0 0 0 1px var(--accent);
+        box-shadow: inset 0 0 0 1px rgba(228, 234, 244, 0.45);
     }
     .btn.btn-secondary:hover {
-        background: rgba(77, 166, 255, 0.12);
+        background: rgba(228, 234, 244, 0.08);
         color: var(--text-strong);
-        box-shadow: inset 0 0 0 1px var(--accent-hover);
+        box-shadow: inset 0 0 0 1px rgba(228, 234, 244, 0.75), 0 6px 24px rgba(150, 190, 255, 0.15);
     }
     .btn.btn-secondary small { color: var(--muted); }
     .btn small {
         display: block;
         font-weight: 500;
         font-size: 12px;
-        color: rgba(11, 26, 43, 0.72);
+        color: rgba(10, 11, 13, 0.66);
     }
     .hero-notes {
         margin: 16px 0 0;
@@ -262,25 +262,22 @@
         width: 28px;
         height: 28px;
         border-radius: 50%;
-        background: var(--c);
-        color: var(--on-accent);
+        background: var(--pill);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75), inset 0 -2px 3px rgba(120, 150, 200, 0.35), 0 3px 12px var(--glow);
+        color: var(--ink);
+        text-shadow: var(--fringe);
         font-size: 14px;
         font-weight: 700;
         line-height: 28px;
         text-align: center;
     }
-    .steps li:nth-child(1) { --c: var(--pink); }
-    .steps li:nth-child(2) { --c: var(--orange); }
-    .steps li:nth-child(3) { --c: var(--yellow); }
-    .steps li:nth-child(4) { --c: var(--green); }
-    .steps li:nth-child(5) { --c: var(--blue); }
 
     .callout {
         margin: 28px 0 0;
         padding: 16px 20px;
         background: var(--surface);
         border: 1px solid var(--border);
-        border-left: 3px solid var(--yellow);
+        border-left: 3px solid var(--accent);
         border-radius: 8px;
         scroll-margin-top: 24px;
     }
